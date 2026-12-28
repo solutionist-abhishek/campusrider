@@ -67,3 +67,26 @@ Recommended hosting pairing:
 - Vercel or Netlify for the Vite frontend
 
 In production, set CORS to the exact deployed frontend origin. Session cookies require HTTPS; the backend enables `Secure` when `NODE_ENV=production`.
+
+### Neon + Render + Vercel
+
+Configure the Render backend:
+
+- Root Directory: `backend`
+- Build Command: `npm ci && npm run build`
+- Start Command: `npm run start`
+- `DATABASE_URL`: Neon pooled PostgreSQL connection string
+- `SESSION_SECRET`: a random value of at least 16 characters
+- `NODE_ENV=production`
+- `FRONTEND_URL=https://<your-vercel-project>.vercel.app`
+- `ADMIN_EMAIL` and `ADMIN_PASSWORD` for the initial admin seed
+
+Configure the Vercel frontend:
+
+- Root Directory: `frontend`
+- Framework Preset: `Vite`
+- Build Command: `npm run build`
+- Output Directory: `dist`
+- `VITE_API_BASE_URL=https://<your-render-service>.onrender.com`
+
+After creating the Render service, set `FRONTEND_URL` again to the exact Vercel deployment origin and redeploy. Render health endpoint: `https://<your-render-service>.onrender.com/health`.
